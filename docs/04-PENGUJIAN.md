@@ -1,0 +1,24 @@
+# 4. Dokumentasi Pengujian Sistem (QA & Acceptance Criteria)
+
+Dokumen ini memetakan prosedur pengujian fungsional terhadap seluruh kriteria penerimaan (**Acceptance Criteria #1 – #14**) pada PRD.
+
+---
+
+## 4.1 Daftar Periksa Pengujian End-to-End
+
+| No | Skenario Uji | Langkah Pengujian | Hasil yang Diharapkan |
+|---|---|---|---|
+| 1 | Registrasi & Login Pelanggan | Daftar akun di `/register`, logout, lalu login di `/login` dan uji lupa password di `/forgot-password`. | Akun tersimpan dengan password ter-hash (`bcrypt`), session aktif, keranjang tamu tergabung otomatis ke akun. |
+| 2 | Pencarian & Filter Katalog | Buka `/catalog`, uji pencarian notes (`oud`, `rose`), filter harga, merek, kategori, gender, konsentrasi, ukuran (`30/50/100 ml`), ketersediaan stok, dan sorting. | Daftar produk terfilter akurat; produk nonaktif tidak pernah muncul di katalog publik (FR-011). |
+| 3 | Keranjang & Voucher | Tambah produk ukuran `100 ml` ke keranjang, muat ulang halaman, terapkan kupon `WELCOME15`, pilih provinsi tujuan. | Data keranjang tetap tersimpan saat reload; diskon 15% (maks Rp 150.000) dan ongkir terhitung tepat. |
+| 4 | Checkout & Snapshot Harga | Buat pesanan dari `/checkout`, lalu ubah harga produk di Admin. Buka kembali detail/invoice pesanan lama. | Nomor pesanan unik (`LP-...`), `order_items` menyimpan snapshot harga saat transaksi sehingga pesanan lama tidak berubah (FR-015, FR-016). |
+| 5 | Pembayaran Midtrans & Webhook | Buat pesanan Midtrans → kirim webhook dengan signature salah → kirim webhook `settlement` valid → kirim ulang webhook `settlement` yang sama. | Signature salah ditolak (`403`); signature valid mengubah `payment_status = paid` & `order_status = payment_success`; kiriman ulang diabaikan secara idempoten (`200 OK`) tanpa pengurangan stok ganda. |
+| 6 | Alur Transaksi COD | Pilih provinsi cakupan COD (mis. DKI Jakarta) → pilih metode COD → Admin konfirmasi pesanan → kemas → input resi → terima → konfirmasi dana COD lunas → selesai. | Biaya COD ditambahkan otomatis; status pembayaran terpisah dari status pesanan; pelunasan COD tercatat bersama nama petugas & waktu. |
+| 7 | Konsistensi Stok & Pembatalan | Periksa stok varian sebelum checkout (`N`), buat pesanan qty `1` (`N-1`), lalu batalkan pesanan dengan alasan. | Stok kembali utuh menjadi `N`, reservasi ditandai `released`, dan mutasi tercatat di `inventory_movements`. |
+| 8 | Ulasan Pembelian Valid | Masuk sebagai pelanggan yang memiliki pesanan berstatus `Selesai`, buka `/account/reviews`, kirim rating 5 & ulasan. | Ulasan tampil pada halaman detail parfum dan nilai rata-rata bintang produk diperbarui otomatis. |
+| 9 | RBAC & Pembatasan Role | Login sebagai `warehouse@luxuryperfume.id` (Staf Gudang) lalu coba akses `/admin/staff` atau `/admin/settings/payments`. | Akses ditolak oleh `AdminAuthFilter` dan diarahkan kembali dengan pesan peringatan izin role. |
+| 10 | Pengaturan Dinamis, Live Preview & Laporan | Uji tombol **Pratinjau Tema Langsung** di `/admin/settings`, simpan skema warna / jadwal Announcement Bar, lalu unduh laporan PDF & Excel di `/admin/reports`. | Pratinjau menampilkan perubahan warna/tipografi di tab baru sebelum disimpan; penyimpanan langsung menginvalidasi cache storefront; file `.pdf` dan `.xlsx` terunduh valid. |
+| 11 | Fitur Interaktif Storefront & SEO (Redesign) | Uji Live Search Autocomplete (`/catalog/suggest`), Quick View Modal (`/catalog/quick-view/{id}`), Slide-out Mini Cart (`/cart/mini`), Filter Multi-Select Katalog (`categories[]`, `brands[]`, `notes`, `rating`), ongkir Reguler vs Express VIP, serta `/sitemap.xml` & JSON-LD pada detail produk. | Seluruh endpoint merespons JSON/HTML valid tanpa error, gambar `.webp` tampil tajam tanpa gambar rusak (`0 broken images`), dan structured data SEO valid. |
+| 12 | Bulk Actions Produk Admin | Pilih beberapa parfum di `/admin/products`, jalankan aksi massal (`Aktifkan`, `Nonaktifkan`, `Jadikan Unggulan`, `Hapus`). | Status produk diperbarui secara atomik dalam satu aksi dengan pencatatan Audit Log otomatis. |
+| 13 | Visual Landing Page Builder (Draft, Live Preview, Publish & Restore) | Buka `/admin/website/builder`, ubah heading Hero, tambahkan `custom_content` berisi skrip uji XSS, simpan **Save Draft**, cek homepage publik sebagai tamu, cek **Live Preview**, lalu tekan **Publish** dan uji **Restore Revisi**. | Selama berstatus Draft, homepage publik tidak berubah; Live Preview menampilkan perubahan dengan tag berbahaya disanitasi bersih; saat Publish, cache diperbarui & versi revisi tercatat; Restore mengembalikan tampilan versi sebelumnya. |
+| 14 | Media Library & Proteksi Gambar Aktif | Unggah gambar PNG di `/admin/website/media`, coba unggah file skrip palsu, lalu coba hapus `hero-1.webp` yang sedang dipakai section Hero aktif. | Gambar PNG dikonversi otomatis ke `.webp`, file skrip ditolak (`422`), dan penghapusan gambar yang masih digunakan section aktif diblokir dengan `409 Conflict`. |

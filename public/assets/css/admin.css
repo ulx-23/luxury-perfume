@@ -1,0 +1,448 @@
+/* ==========================================================================
+   L'ESSENCE ATELIER — BESPOKE LUXURY ADMIN DESIGN SYSTEM
+   ========================================================================== */
+
+:root {
+    --adm-obsidian: #151515;
+    --adm-ivory: #F8F6F2;
+    --adm-gold: #C6A36B;
+    --adm-beige: #E9E1D5;
+    --adm-border: #E7E2DA;
+    --adm-muted: #77736E;
+    --adm-brown: #38291F;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--adm-ivory);
+    color: var(--adm-obsidian);
+    font-size: 0.89rem;
+    overflow-x: hidden;
+}
+
+.font-serif {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+.adm-sidebar {
+    width: 268px;
+    min-height: 100vh;
+    background-color: var(--adm-obsidian);
+    color: #D8D3CA;
+    flex-shrink: 0;
+    border-right: 1px solid rgba(198, 163, 107, 0.2);
+}
+
+.adm-brand {
+    padding: 1.35rem 1.35rem;
+    border-bottom: 1px solid rgba(198, 163, 107, 0.18);
+}
+
+.adm-nav-group {
+    font-size: 0.66rem;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--adm-gold);
+    padding: 1.05rem 1.35rem 0.35rem;
+    font-weight: 600;
+}
+
+.adm-link {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 0.58rem 1.35rem;
+    color: #BEB8AE;
+    text-decoration: none;
+    font-size: 0.84rem;
+    border-left: 2px solid transparent;
+    transition: all 0.2s ease;
+}
+
+.adm-link:hover {
+    background: rgba(255, 255, 255, 0.04);
+    color: #FFFFFF;
+}
+
+.adm-link.active {
+    background: rgba(198, 163, 107, 0.13);
+    color: #F8F6F2;
+    border-left-color: var(--adm-gold);
+    font-weight: 600;
+}
+
+.adm-link.active i {
+    color: var(--adm-gold);
+}
+
+.adm-topbar {
+    background: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--adm-border);
+    padding: 0.75rem 1.5rem;
+    z-index: 1030;
+}
+
+.adm-eyebrow {
+    font-size: 0.63rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #8E867B;
+    margin-bottom: 0.1rem;
+}
+
+.adm-topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+}
+
+.adm-topbar-divider {
+    width: 1px;
+    height: 26px;
+    background-color: var(--adm-border);
+    margin: 0 0.15rem;
+}
+
+/* Tailored "Lihat Butik" Executive Button */
+.adm-btn-boutique {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    height: 38px;
+    padding: 0 0.95rem;
+    background-color: #FAF8F5;
+    color: var(--adm-obsidian);
+    border: 1px solid #DDD6CA;
+    border-radius: 8px;
+    font-size: 0.79rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+    box-shadow: 0 1px 2px rgba(21, 21, 21, 0.03);
+    transition: all 0.2s ease;
+}
+
+.adm-btn-boutique .adm-boutique-icon {
+    color: #A68246;
+    font-size: 0.9rem;
+    transition: color 0.2s ease;
+}
+
+.adm-btn-boutique .adm-boutique-ext {
+    font-size: 0.7rem;
+    color: #8E867B;
+    transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.adm-btn-boutique:hover {
+    background-color: var(--adm-obsidian);
+    border-color: var(--adm-obsidian);
+    color: #F8F6F2;
+    box-shadow: 0 6px 16px rgba(21, 21, 21, 0.12);
+}
+
+.adm-btn-boutique:hover .adm-boutique-icon {
+    color: var(--adm-gold);
+}
+
+.adm-btn-boutique:hover .adm-boutique-ext {
+    color: var(--adm-gold);
+    transform: translate(1px, -1px);
+}
+
+/* Executive Profile Trigger Pill */
+.adm-profile-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    height: 40px;
+    padding: 0.25rem 0.75rem 0.25rem 0.32rem;
+    background-color: #FFFFFF;
+    border: 1px solid var(--adm-border);
+    border-radius: 10px;
+    color: var(--adm-obsidian);
+    text-align: left;
+    cursor: pointer;
+    box-shadow: 0 1px 2px rgba(21, 21, 21, 0.02);
+    transition: all 0.2s ease;
+}
+
+.adm-profile-chip:hover,
+.adm-profile-chip[aria-expanded="true"] {
+    border-color: var(--adm-gold);
+    background-color: #FCFBF9;
+    box-shadow: 0 6px 18px rgba(21, 21, 21, 0.06);
+}
+
+.adm-profile-chip::after {
+    display: none !important;
+}
+
+.adm-avatar {
+    position: relative;
+    width: 31px;
+    height: 31px;
+    border-radius: 8px;
+    background: linear-gradient(145deg, #1E1D1B 0%, #111111 100%);
+    border: 1px solid rgba(198, 163, 107, 0.55);
+    color: var(--adm-gold);
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 0.05em;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.adm-avatar-status {
+    position: absolute;
+    right: -2px;
+    bottom: -2px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background-color: #1F9D6A;
+    border: 2px solid #FFFFFF;
+}
+
+.adm-profile-meta {
+    line-height: 1.18;
+    max-width: 175px;
+}
+
+.adm-profile-name {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--adm-obsidian);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.adm-profile-sub {
+    font-size: 0.68rem;
+    color: #8A7E6E;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.adm-profile-caret {
+    font-size: 0.68rem;
+    color: #8E867B;
+    margin-left: 0.1rem;
+    transition: transform 0.2s ease;
+}
+
+.adm-profile-chip[aria-expanded="true"] .adm-profile-caret {
+    transform: rotate(180deg);
+    color: var(--adm-obsidian);
+}
+
+/* Executive Dropdown Menu */
+.adm-dropdown-menu {
+    min-width: 268px;
+    padding: 0.45rem;
+    margin-top: 0.55rem !important;
+    background: #FFFFFF;
+    border: 1px solid var(--adm-border);
+    border-top: 2px solid var(--adm-gold);
+    border-radius: 10px;
+    box-shadow: 0 18px 42px rgba(21, 21, 21, 0.11);
+}
+
+.adm-dropdown-header {
+    padding: 0.7rem 0.8rem 0.75rem;
+    border-bottom: 1px solid #EFECE6;
+    margin-bottom: 0.35rem;
+}
+
+.adm-role-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.18rem 0.55rem;
+    border-radius: 999px;
+    background-color: rgba(198, 163, 107, 0.14);
+    border: 1px solid rgba(198, 163, 107, 0.35);
+    color: #7D5E2A;
+    font-size: 0.64rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.adm-dropdown-menu .dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.52rem 0.75rem;
+    border-radius: 6px;
+    font-size: 0.81rem;
+    font-weight: 500;
+    color: #2B2927;
+    transition: all 0.15s ease;
+}
+
+.adm-dropdown-menu .dropdown-item i {
+    font-size: 0.92rem;
+    color: #8A7E6E;
+    width: 18px;
+    text-align: center;
+}
+
+.adm-dropdown-menu .dropdown-item:hover {
+    background-color: #FAF8F4;
+    color: var(--adm-obsidian);
+}
+
+.adm-dropdown-menu .dropdown-item:hover i {
+    color: #A68246;
+}
+
+.adm-dropdown-menu .dropdown-item.adm-item-danger {
+    color: #B42318;
+}
+
+.adm-dropdown-menu .dropdown-item.adm-item-danger i {
+    color: #B42318;
+}
+
+.adm-dropdown-menu .dropdown-item.adm-item-danger:hover {
+    background-color: #FEF3F2;
+    color: #912018;
+}
+
+/* Quick Sign-Out Icon Button */
+.adm-btn-signout {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    background-color: #FFFFFF;
+    color: #5C5852;
+    border: 1px solid var(--adm-border);
+    border-radius: 8px;
+    box-shadow: 0 1px 2px rgba(21, 21, 21, 0.02);
+    transition: all 0.2s ease;
+}
+
+.adm-btn-signout:hover {
+    background-color: #FEF3F2;
+    border-color: #FECDCA;
+    color: #B42318;
+    box-shadow: 0 4px 12px rgba(180, 35, 24, 0.08);
+}
+
+.adm-mobile-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    background: #FFFFFF;
+    border: 1px solid var(--adm-border);
+    border-radius: 8px;
+    color: var(--adm-obsidian);
+}
+
+.adm-card {
+    background: #FFFFFF;
+    border: 1px solid var(--adm-border);
+    border-radius: 6px;
+    box-shadow: 0 2px 10px rgba(21, 21, 21, 0.02);
+}
+
+.kpi-card {
+    background: #FFFFFF;
+    border: 1px solid var(--adm-border);
+    border-top: 2px solid var(--adm-gold);
+    border-radius: 6px;
+    padding: 1.15rem 1.25rem;
+    height: 100%;
+    font-variant-numeric: tabular-nums;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.kpi-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(21, 21, 21, 0.05);
+}
+
+.kpi-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+    background: var(--adm-ivory);
+    color: var(--adm-brown);
+    border: 1px solid var(--adm-border);
+}
+
+.btn-adm-primary {
+    background-color: var(--adm-obsidian);
+    color: #FFFFFF;
+    border: 1px solid var(--adm-obsidian);
+    border-radius: 3px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    padding: 0.5rem 1.1rem;
+}
+
+.btn-adm-primary:hover {
+    background-color: var(--adm-brown);
+    border-color: var(--adm-brown);
+    color: #FFFFFF;
+}
+
+.btn-adm-gold {
+    background-color: var(--adm-gold);
+    color: #151515;
+    border: 1px solid var(--adm-gold);
+    border-radius: 3px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 0.5rem 1.1rem;
+}
+
+.btn-adm-gold:hover {
+    background-color: #b58f55;
+    color: #FFFFFF;
+}
+
+.table > :not(caption) > * > * {
+    border-bottom-color: var(--adm-border);
+    padding: 0.7rem 0.75rem;
+}
+
+.table thead th {
+    background-color: #FAF8F4;
+    color: var(--adm-muted);
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+}
+
+@media (max-width: 991.98px) {
+    .adm-sidebar {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        z-index: 1055;
+        left: -272px;
+        transition: left 0.25s ease;
+    }
+    .adm-sidebar.show {
+        left: 0;
+    }
+}

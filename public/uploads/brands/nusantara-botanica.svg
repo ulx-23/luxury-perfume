@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 140">
+  <rect width="320" height="140" fill="#FFFFFF"/>
+  <rect x="10" y="10" width="300" height="120" fill="none" stroke="#E7E2DA" stroke-width="1"/>
+  <text x="160" y="66" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="16" letter-spacing="3.5" fill="#151515">NUSANTARA BOTANICA</text>
+  <line x1="125" y1="80" x2="195" y2="80" stroke="#C6A36B" stroke-width="1"/>
+  <text x="160" y="99" text-anchor="middle" font-family="Arial, sans-serif" font-size="8.5" letter-spacing="3" fill="#77736E">JAKARTA • ARTISAN</text>
+</svg>

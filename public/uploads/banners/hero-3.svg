@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 620">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F1A1C"/>
+      <stop offset="60%" stop-color="#1A3036"/>
+      <stop offset="100%" stop-color="#0F1A1C"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="76%" cy="50%" r="42%">
+      <stop offset="0%" stop-color="#94C5CC" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#0F1A1C" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bottleGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F2DC9F"/>
+      <stop offset="50%" stop-color="#94C5CC"/>
+      <stop offset="100%" stop-color="#7D5E26"/>
+    </linearGradient>
+  </defs>
+  <rect width="1440" height="620" fill="url(#bg)"/>
+  <rect width="1440" height="620" fill="url(#glow)"/>
+  <circle cx="1090" cy="310" r="215" fill="none" stroke="#94C5CC" stroke-opacity="0.22" stroke-width="1.5"/>
+  <circle cx="1090" cy="310" r="255" fill="none" stroke="#94C5CC" stroke-opacity="0.1" stroke-width="1"/>
+  <!-- Luxury Flacon Silhouette -->
+  <g transform="translate(995, 115)">
+    <rect x="65" y="15" width="60" height="36" rx="4" fill="url(#bottleGold)"/>
+    <rect x="78" y="51" width="34" height="22" fill="#2A241E" stroke="#94C5CC" stroke-width="1.5"/>
+    <rect x="20" y="73" width="150" height="285" rx="18" fill="#171412" fill-opacity="0.82" stroke="url(#bottleGold)" stroke-width="2.5"/>
+    <rect x="34" y="92" width="122" height="252" rx="10" fill="#94C5CC" fill-opacity="0.14"/>
+    <rect x="46" y="155" width="98" height="118" rx="3" fill="#110F0E" stroke="#94C5CC" stroke-width="1.2"/>
+    <text x="95" y="203" text-anchor="middle" font-family="Georgia, serif" font-size="14" letter-spacing="3" fill="#FAF8F5">L'ESSENCE</text>
+    <text x="95" y="226" text-anchor="middle" font-family="Arial, sans-serif" font-size="8" letter-spacing="3" fill="#94C5CC">EXTRAIT DE PARFUM</text>
+    <text x="95" y="252" text-anchor="middle" font-family="Georgia, serif" font-size="9" fill="#B8ADA0">100 ML - 3.4 FL.OZ</text>
+  </g>
+</svg>

@@ -1,0 +1,903 @@
+/* ==========================================================================
+   L'ESSENCE — HAUTE PARFUMERIE
+   Global Luxury Design System (Modern French Perfumery Editorial Aesthetic)
+   ========================================================================== */
+
+:root {
+    --lp-primary: #151515;
+    --lp-secondary: #F8F6F2;
+    --lp-accent: #C6A36B;
+    --lp-beige: #E9E1D5;
+    --lp-surface: #FFFFFF;
+    --lp-muted: #77736E;
+    --lp-border: #E7E2DA;
+    --lp-brown: #38291F;
+    --lp-font-heading: 'Cormorant Garamond', Georgia, serif;
+    --lp-font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --lp-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+}
+
+body {
+    font-family: var(--lp-font-body);
+    background-color: var(--lp-secondary);
+    color: var(--lp-primary);
+    font-size: 0.95rem;
+    line-height: 1.65;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+.container-luxury {
+    width: 100%;
+    max-width: 1340px;
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 3vw, 2.25rem);
+}
+
+h1, h2, h3, h4, .font-serif {
+    font-family: var(--lp-font-heading);
+    font-weight: 600;
+    line-height: 1.18;
+    color: var(--lp-primary);
+}
+
+.tabular-nums {
+    font-variant-numeric: tabular-nums;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.22s var(--lp-ease);
+}
+
+.lp-eyebrow {
+    display: inline-block;
+    font-family: var(--lp-font-body);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--lp-accent);
+}
+
+.lp-section {
+    padding-block: clamp(3.25rem, 6vw, 5.25rem);
+}
+
+.lp-divider-gold {
+    width: 56px;
+    height: 1px;
+    background-color: var(--lp-accent);
+    margin-block: 1rem;
+}
+
+/* ==========================================================================
+   BUTTONS & CONTROLS
+   ========================================================================== */
+.btn-luxury {
+    font-family: var(--lp-font-body);
+    background-color: var(--lp-primary);
+    color: #FFFFFF !important;
+    border: 1px solid var(--lp-primary);
+    border-radius: 2px;
+    padding: 0.78rem 1.85rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    transition: background-color 0.25s var(--lp-ease), border-color 0.25s var(--lp-ease), transform 0.2s var(--lp-ease);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.btn-luxury:hover:not(:disabled) {
+    background-color: var(--lp-brown);
+    border-color: var(--lp-brown);
+    color: #FFFFFF !important;
+    transform: translateY(-1px);
+}
+
+.btn-gold {
+    font-family: var(--lp-font-body);
+    background-color: var(--lp-accent);
+    color: #151515 !important;
+    border: 1px solid var(--lp-accent);
+    border-radius: 2px;
+    padding: 0.78rem 1.85rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    transition: all 0.25s var(--lp-ease);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.btn-gold:hover:not(:disabled) {
+    background-color: #b79156;
+    border-color: #b79156;
+    color: #FFFFFF !important;
+    transform: translateY(-1px);
+}
+
+.btn-outline-luxury {
+    font-family: var(--lp-font-body);
+    background-color: transparent;
+    color: var(--lp-primary);
+    border: 1px solid var(--lp-primary);
+    border-radius: 2px;
+    padding: 0.74rem 1.7rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    transition: all 0.25s var(--lp-ease);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.btn-outline-luxury:hover {
+    background-color: var(--lp-primary);
+    color: #FFFFFF !important;
+}
+
+.btn-outline-ivory {
+    font-family: var(--lp-font-body);
+    background-color: transparent;
+    color: #F8F6F2 !important;
+    border: 1px solid rgba(248, 246, 242, 0.75);
+    border-radius: 2px;
+    padding: 0.78rem 1.8rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    transition: all 0.25s var(--lp-ease);
+}
+
+.btn-outline-ivory:hover {
+    background-color: #F8F6F2;
+    color: #151515 !important;
+}
+
+.form-control, .form-select {
+    border-color: var(--lp-border);
+    border-radius: 3px;
+    font-size: 0.9rem;
+    padding: 0.62rem 0.9rem;
+    color: var(--lp-primary);
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--lp-accent);
+    box-shadow: 0 0 0 3px rgba(198, 163, 107, 0.16);
+}
+
+/* ==========================================================================
+   3-TIER LUXURY HEADER & MEGA MENU
+   ========================================================================== */
+.lp-announcement {
+    font-size: 0.73rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    padding: 0.55rem 0;
+    border-bottom: 1px solid rgba(198, 163, 107, 0.22);
+}
+
+.lp-header-wrap {
+    position: sticky;
+    top: 0;
+    z-index: 1035;
+    background-color: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--lp-border);
+    transition: box-shadow 0.3s var(--lp-ease);
+}
+
+.lp-header-wrap.is-scrolled {
+    box-shadow: 0 10px 30px rgba(21, 21, 21, 0.06);
+}
+
+.lp-main-header {
+    padding-block: 0.95rem;
+}
+
+/* Search Bar + Autocomplete Dropdown */
+.lp-search-wrap {
+    position: relative;
+    width: 100%;
+    max-width: 480px;
+}
+
+.lp-search-input {
+    background-color: var(--lp-secondary);
+    border: 1px solid var(--lp-border);
+    border-radius: 2px;
+    padding: 0.6rem 2.75rem 0.6rem 1rem;
+    font-size: 0.86rem;
+    width: 100%;
+    transition: all 0.22s var(--lp-ease);
+}
+
+.lp-search-input:focus {
+    background-color: #FFFFFF;
+    border-color: var(--lp-accent);
+    outline: none;
+    box-shadow: 0 4px 18px rgba(21, 21, 21, 0.05);
+}
+
+.lp-search-dropdown {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    right: 0;
+    background: #FFFFFF;
+    border: 1px solid var(--lp-border);
+    border-radius: 4px;
+    box-shadow: 0 20px 45px rgba(21, 21, 21, 0.12);
+    z-index: 1060;
+    max-height: 440px;
+    overflow-y: auto;
+    display: none;
+}
+
+.lp-search-dropdown.show {
+    display: block;
+    animation: lpFadeDown 0.2s var(--lp-ease);
+}
+
+@keyframes lpFadeDown {
+    from { opacity: 0; transform: translateY(-6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.lp-icon-btn {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--lp-primary);
+    font-size: 1.15rem;
+    position: relative;
+    transition: all 0.2s var(--lp-ease);
+}
+
+.lp-icon-btn:hover {
+    background-color: var(--lp-secondary);
+    border-color: var(--lp-border);
+    color: var(--lp-accent);
+}
+
+.lp-badge-count {
+    position: absolute;
+    top: 2px;
+    right: 1px;
+    background: var(--lp-primary);
+    color: #FFFFFF;
+    font-size: 0.65rem;
+    font-weight: 600;
+    min-width: 18px;
+    height: 18px;
+    border-radius: 99px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 4px;
+}
+
+/* Tier 3 Navigation + Mega Menu */
+.lp-tier3-nav {
+    border-top: 1px solid var(--lp-border);
+    background: #FFFFFF;
+}
+
+.lp-nav-list {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.lp-nav-item {
+    position: static;
+}
+
+.lp-nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.82rem 1rem;
+    font-size: 0.76rem;
+    font-weight: 500;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--lp-primary);
+    position: relative;
+}
+
+.lp-nav-link::after {
+    content: '';
+    position: absolute;
+    left: 1rem;
+    right: 1rem;
+    bottom: 0;
+    height: 2px;
+    background-color: var(--lp-accent);
+    transform: scaleX(0);
+    transition: transform 0.25s var(--lp-ease);
+}
+
+.lp-nav-link:hover,
+.lp-nav-link.active {
+    color: var(--lp-accent);
+}
+
+.lp-nav-link:hover::after,
+.lp-nav-link.active::after {
+    transform: scaleX(1);
+}
+
+.lp-has-mega {
+    position: static;
+}
+
+.lp-mega-menu {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    background: #FFFFFF;
+    border-top: 1px solid var(--lp-border);
+    border-bottom: 2px solid var(--lp-accent);
+    box-shadow: 0 24px 48px rgba(21, 21, 21, 0.09);
+    padding: 2.25rem 0;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(8px);
+    transition: all 0.24s var(--lp-ease);
+    z-index: 1050;
+}
+
+.lp-has-mega:hover .lp-mega-menu,
+.lp-has-mega:focus-within .lp-mega-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.lp-mega-link {
+    display: block;
+    padding: 0.35rem 0;
+    font-size: 0.86rem;
+    color: var(--lp-muted);
+    transition: color 0.18s ease, transform 0.18s ease;
+}
+
+.lp-mega-link:hover {
+    color: var(--lp-primary);
+    transform: translateX(3px);
+}
+
+/* ==========================================================================
+   HERO EDITORIAL SECTION
+   ========================================================================== */
+.lp-hero-frame {
+    position: relative;
+    min-height: clamp(460px, 64vh, 650px);
+    background-size: cover;
+    background-position: center right;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+}
+
+.lp-hero-frame.theme-dark .lp-hero-scrim {
+    background: linear-gradient(90deg, rgba(16, 15, 14, 0.92) 0%, rgba(16, 15, 14, 0.72) 48%, rgba(16, 15, 14, 0.15) 100%);
+}
+
+.lp-hero-frame.theme-light .lp-hero-scrim {
+    background: linear-gradient(90deg, rgba(248, 246, 242, 0.96) 0%, rgba(248, 246, 242, 0.88) 48%, rgba(248, 246, 242, 0.08) 100%);
+}
+
+.lp-hero-scrim {
+    position: absolute;
+    inset: 0;
+}
+
+/* ==========================================================================
+   LUXURY PRODUCT CARD (4:5 Studio Aspect Ratio + Hover Image + Quick View)
+   ========================================================================== */
+.lp-product-card {
+    background: var(--lp-surface);
+    border: 1px solid var(--lp-border);
+    border-radius: 4px;
+    overflow: hidden;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    transition: border-color 0.3s var(--lp-ease), box-shadow 0.3s var(--lp-ease), transform 0.3s var(--lp-ease);
+}
+
+.lp-product-card:hover {
+    border-color: var(--lp-accent);
+    box-shadow: 0 16px 36px rgba(21, 21, 21, 0.07);
+    transform: translateY(-3px);
+}
+
+.lp-product-stage {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    background-color: #F4F0EA;
+    overflow: hidden;
+}
+
+.lp-product-stage img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: opacity 0.45s var(--lp-ease), transform 0.65s var(--lp-ease);
+}
+
+.lp-product-stage img.img-hover {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+}
+
+.lp-product-card:hover .lp-product-stage img.img-hover {
+    opacity: 1;
+    transform: scale(1.03);
+}
+
+.lp-product-card:hover .lp-product-stage img.img-primary.has-hover {
+    opacity: 0;
+}
+
+.lp-product-card:hover .lp-product-stage img.img-primary:not(.has-hover) {
+    transform: scale(1.04);
+}
+
+.lp-card-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 3;
+    font-size: 0.67rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.32rem 0.68rem;
+    border-radius: 2px;
+}
+
+.lp-card-badge.badge-sale {
+    background-color: var(--lp-brown);
+    color: #F8F6F2;
+}
+
+.lp-card-badge.badge-bestseller {
+    background-color: #FFFFFF;
+    color: var(--lp-primary);
+    border: 1px solid var(--lp-accent);
+}
+
+.lp-card-badge.badge-out {
+    background-color: rgba(21, 21, 21, 0.85);
+    color: #FFFFFF;
+}
+
+.lp-wishlist-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 3;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid var(--lp-border);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--lp-primary);
+    transition: all 0.2s var(--lp-ease);
+}
+
+.lp-wishlist-btn:hover,
+.lp-wishlist-btn.active {
+    background: #FFFFFF;
+    border-color: var(--lp-accent);
+    color: #B93838;
+}
+
+.lp-card-actions {
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    z-index: 3;
+    display: flex;
+    gap: 6px;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: all 0.28s var(--lp-ease);
+}
+
+.lp-product-card:hover .lp-card-actions {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (max-width: 991.98px) {
+    .lp-card-actions {
+        opacity: 1;
+        transform: none;
+        position: static;
+        padding: 0 0.85rem 0.85rem;
+        background: #FFFFFF;
+    }
+}
+
+.lp-card-body {
+    padding: 1rem 1rem 1.1rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    text-align: center;
+}
+
+.lp-card-brand {
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--lp-muted);
+    margin-bottom: 0.25rem;
+}
+
+.lp-card-title {
+    font-family: var(--lp-font-heading);
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--lp-primary);
+    margin-bottom: 0.2rem;
+    line-height: 1.25;
+}
+
+.lp-card-meta {
+    font-size: 0.76rem;
+    color: var(--lp-muted);
+    margin-bottom: 0.6rem;
+}
+
+/* ==========================================================================
+   CATEGORY & BRAND CARDS
+   ========================================================================== */
+.lp-cat-card {
+    position: relative;
+    display: block;
+    aspect-ratio: 4 / 5;
+    border-radius: 4px;
+    overflow: hidden;
+    border: 1px solid var(--lp-border);
+    background: #EFEAE1;
+}
+
+.lp-cat-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s var(--lp-ease);
+}
+
+.lp-cat-card:hover img {
+    transform: scale(1.06);
+}
+
+.lp-cat-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(21,21,21,0) 42%, rgba(21,21,21,0.82) 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 1.35rem;
+    color: #FFFFFF;
+}
+
+/* ==========================================================================
+   FILTER SIDEBAR & CHIPS
+   ========================================================================== */
+.lp-filter-group {
+    border-bottom: 1px solid var(--lp-border);
+    padding-block: 1.1rem;
+}
+
+.lp-filter-group:first-child {
+    padding-top: 0;
+}
+
+.lp-filter-title {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--lp-primary);
+    margin-bottom: 0.75rem;
+}
+
+.lp-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #FFFFFF;
+    border: 1px solid var(--lp-border);
+    border-radius: 99px;
+    padding: 0.28rem 0.78rem;
+    font-size: 0.78rem;
+    color: var(--lp-primary);
+}
+
+.lp-chip:hover {
+    border-color: var(--lp-primary);
+}
+
+/* ==========================================================================
+   PRODUCT DETAIL & FRAGRANCE PYRAMID
+   ========================================================================== */
+.lp-variant-btn {
+    border: 1px solid var(--lp-border);
+    background: #FFFFFF;
+    border-radius: 3px;
+    padding: 0.7rem 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s var(--lp-ease);
+    text-align: center;
+}
+
+.lp-variant-btn:hover:not(.disabled) {
+    border-color: var(--lp-accent);
+}
+
+.lp-variant-btn.active {
+    border-color: var(--lp-primary);
+    background: var(--lp-primary);
+    color: #FFFFFF;
+}
+
+.lp-variant-btn.active .text-muted {
+    color: #D9D2C7 !important;
+}
+
+.lp-pyramid-tier {
+    background: #FFFFFF;
+    border: 1px solid var(--lp-border);
+    border-top: 2px solid var(--lp-accent);
+    border-radius: 4px;
+    padding: 1.35rem;
+    height: 100%;
+}
+
+/* ==========================================================================
+   STEPPED CHECKOUT & ORDER TIMELINE
+   ========================================================================== */
+.lp-step-indicator {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--lp-muted);
+}
+
+.lp-step-indicator .step-num {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 1px solid var(--lp-border);
+    background: #FFFFFF;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.74rem;
+}
+
+.lp-step-indicator.active {
+    color: var(--lp-primary);
+}
+
+.lp-step-indicator.active .step-num {
+    background: var(--lp-primary);
+    border-color: var(--lp-primary);
+    color: #FFFFFF;
+}
+
+.lp-timeline {
+    position: relative;
+    padding-left: 30px;
+}
+
+.lp-timeline::before {
+    content: '';
+    position: absolute;
+    left: 9px;
+    top: 6px;
+    bottom: 6px;
+    width: 1.5px;
+    background: var(--lp-border);
+}
+
+.lp-timeline-item {
+    position: relative;
+    padding-bottom: 1.4rem;
+}
+
+.lp-timeline-dot {
+    position: absolute;
+    left: -30px;
+    top: 3px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--lp-accent);
+    border: 4px solid #FFFFFF;
+    box-shadow: 0 0 0 1px var(--lp-accent);
+}
+
+/* ==========================================================================
+   CUSTOMER ACCOUNT SIDEBAR
+   ========================================================================== */
+.lp-account-nav .list-group-item {
+    border: none;
+    border-left: 2px solid transparent;
+    border-radius: 0 !important;
+    font-size: 0.87rem;
+    padding: 0.65rem 1rem;
+    color: var(--lp-muted);
+    background: transparent;
+    transition: all 0.18s ease;
+}
+
+.lp-account-nav .list-group-item:hover {
+    color: var(--lp-primary);
+    background: var(--lp-secondary);
+}
+
+.lp-account-nav .list-group-item.active {
+    color: var(--lp-primary);
+    background: var(--lp-secondary);
+    border-left-color: var(--lp-accent);
+    font-weight: 600;
+}
+
+/* ==========================================================================
+   FOOTER & FLOATING WHATSAPP
+   ========================================================================== */
+.lp-footer {
+    background-color: #151515;
+    color: #D8D3CA;
+    border-top: 2px solid var(--lp-accent);
+}
+
+.lp-footer a {
+    color: #A9A39A;
+}
+
+.lp-footer a:hover {
+    color: var(--lp-accent);
+}
+
+.lp-wa-float {
+    position: fixed;
+    bottom: 22px;
+    right: 22px;
+    z-index: 1030;
+    background: #151515;
+    color: #F8F6F2 !important;
+    border: 1px solid var(--lp-accent);
+    border-radius: 99px;
+    padding: 0.65rem 1.15rem;
+    box-shadow: 0 12px 28px rgba(21, 21, 21, 0.25);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    transition: transform 0.2s var(--lp-ease), background-color 0.2s var(--lp-ease);
+}
+
+.lp-wa-float:hover {
+    background: var(--lp-brown);
+    transform: translateY(-2px);
+}
+
+/* Skeleton Shimmer */
+.lp-skeleton {
+    background: linear-gradient(90deg, #EFECE6 25%, #F8F6F2 50%, #EFECE6 75%);
+    background-size: 200% 100%;
+    animation: lpShimmer 1.4s infinite;
+    border-radius: 4px;
+}
+
+@keyframes lpShimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+/* Responsive Refinements (360px - 1920px) */
+@media (max-width: 575.98px) {
+    .btn-luxury, .btn-gold, .btn-outline-luxury {
+        padding: 0.68rem 1.15rem;
+        font-size: 0.74rem;
+    }
+    .lp-card-title {
+        font-size: 1.04rem;
+    }
+    .lp-hero-frame {
+        min-height: 420px;
+        background-position: center;
+    }
+}
+
+
+/* ==========================================================================
+   DYNAMIC LANDING PAGE CMS — SECTION DISPLAY & RESPONSIVE MODIFIERS
+   ========================================================================== */
+.lp-hide-price .lp-card-price-wrap { display: none !important; }
+.lp-hide-rating .lp-card-rating-wrap { display: none !important; }
+.lp-hide-discount .badge-sale,
+.lp-hide-discount .lp-card-orig-price { display: none !important; }
+.lp-hide-wishlist .js-toggle-wishlist { display: none !important; }
+.lp-hide-cart .js-add-to-cart { display: none !important; }
+
+@media (min-width: 768px) and (max-width: 991.98px) {
+    .lp-hide-tablet { display: none !important; }
+}
+@media (max-width: 767.98px) {
+    .lp-cms-section {
+        padding-top: var(--sec-py-m, 36px);
+        padding-bottom: var(--sec-py-m, 36px);
+    }
+}
+.lp-cms-preview-active [data-builder-section] {
+    position: relative;
+    cursor: pointer;
+    transition: outline 0.15s ease;
+}
+.lp-cms-preview-active [data-builder-section]:hover {
+    outline: 2px dashed rgba(198, 163, 107, 0.75);
+    outline-offset: -2px;
+}
+.lp-cms-preview-active [data-builder-section].is-selected-section {
+    outline: 2px solid #C6A36B;
+    outline-offset: -2px;
+}
